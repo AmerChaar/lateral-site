@@ -90,6 +90,7 @@ a.cell:hover{background:#E9E3FF}
   .bod{padding:28px 20px 32px !important}
   .trow > div{flex:1 1 100% !important;border-right:0 !important}
   .trow > div + div{border-top:1px solid #B3B3AF}
+  .est > div:first-child{border-right:0 !important;border-bottom:1px solid #282828}
   .bk{padding:72px 20px !important}
 }
 </style>
@@ -175,8 +176,30 @@ a.cell:hover{background:#E9E3FF}
 </div>
 </div>
 
+<div id="estimate" class="rv" style="display: flex; flex-wrap: wrap; border-top: 1px solid #282828">
+<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[02] Estimate</div></div>
+<div class="bod" style="flex: 1 1 520px; padding: 32px; box-sizing: border-box">
+<h2 style="margin: 0 0 12px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; text-transform: uppercase; max-width: 780px">How many hours does the handoff take?</h2>
+<p style="margin: 0 0 28px; font-size: 17px; color: #4A4A47; max-width: 560px">Enter the deals you close in a typical month. We estimate the manual work between a closed deal and a paid, handed-over client.</p>
+<div class="est" style="display: flex; flex-wrap: wrap; border: 1px solid #282828">
+<div style="flex: 1 1 260px; padding: 24px; box-sizing: border-box; border-right: 1px solid #282828">
+<label for="estDeals" style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A4A47; margin-bottom: 10px">Deals closed a month</label>
+<input id="estDeals" type="number" inputmode="numeric" min="1" max="500" step="1" value="20" style="width: 100%; box-sizing: border-box; font-family: 'Hanken Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: #282828; background: #F5F5ED; border: 1px solid #282828; padding: 8px 14px; border-radius: 0">
+<input id="estRange" type="range" min="1" max="200" step="1" value="20" aria-label="Deals closed a month" style="width: 100%; margin: 18px 0 0; accent-color: #5A3EC8">
+</div>
+<div style="flex: 1 1 300px; padding: 24px; box-sizing: border-box; background: #282828; color: #F5F5ED" aria-live="polite">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #BBA6FF; margin-bottom: 10px">Rough estimate</div>
+<div style="font-size: clamp(36px, 5vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -0.035em"><span id="estLow">20</span> to <span id="estHigh">40</span> hours</div>
+<div style="font-size: 17px; margin-top: 10px">of manual work a month that could be automated. That is <span id="estDays">about 3 to 5 working days</span>.</div>
+</div>
+</div>
+<p style="margin: 18px 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #4A4A47; max-width: 720px">An estimate, not a promise. It assumes 1 to 2 hours of manual work per deal across the contract, the invoice, checking payment and handing the client to delivery, and that this drops to about 15 minutes once automated. Your real figure comes out of the diagnosis.</p>
+<a class="btnp" href="#book" style="display: inline-block; background-color: #BBA6FF; color: #282828; border: 1px solid #282828; text-decoration: none; padding: 16px 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500">Book a call <span>&rarr;</span></a>
+</div>
+</div>
+
 <div class="rv" style="display: flex; flex-wrap: wrap; border-top: 1px solid #282828">
-<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[02] Where to begin</div></div>
+<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[03] Where to begin</div></div>
 <div class="bod" style="flex: 1 1 520px; padding: 32px; box-sizing: border-box">
 <h2 style="margin: 0 0 12px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; text-transform: uppercase; max-width: 780px">Start with one problem. Keep it small.</h2>
 <p style="margin: 0 0 28px; font-size: 17px; color: #4A4A47; max-width: 560px">Each starting point ends with a written summary. Carrying on is your decision.</p>
@@ -201,7 +224,7 @@ a.cell:hover{background:#E9E3FF}
 </div>
 
 <div id="process" class="rv" style="display: flex; flex-wrap: wrap; border-top: 1px solid #282828">
-<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[03] How it works</div></div>
+<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[04] How it works</div></div>
 <div class="bod" style="flex: 1 1 520px; padding: 32px; box-sizing: border-box">
 <h2 style="margin: 0 0 32px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; text-transform: uppercase; max-width: 780px">You know what happens before it happens.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
@@ -214,7 +237,7 @@ a.cell:hover{background:#E9E3FF}
 </div>
 
 <div id="build" class="rv" style="display: flex; flex-wrap: wrap; border-top: 1px solid #282828">
-<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[04] What we build</div></div>
+<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[05] What we build</div></div>
 <div class="bod" style="flex: 1 1 520px; padding: 32px; box-sizing: border-box">
 <h2 style="margin: 0 0 14px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; text-transform: uppercase; max-width: 800px">Same method every time. Designed around you.</h2>
 <p style="margin: 0 0 28px; font-size: 17px; color: #4A4A47; max-width: 600px">Every company issues invoices and reports its numbers in its own way. We design for that, not from a template.</p>
@@ -229,7 +252,7 @@ a.cell:hover{background:#E9E3FF}
 
 <div id="privacy" class="rv" style="border-top: 1px solid #282828; background: #282828; color: #F5F5ED">
 <div style="display: flex; flex-wrap: wrap">
-<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #555552; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #CDBDFF; font-weight: 500">[05] Data privacy</div></div>
+<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #555552; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #CDBDFF; font-weight: 500">[06] Data privacy</div></div>
 <div class="bod" style="flex: 1 1 520px; padding: 40px 32px; box-sizing: border-box">
 <h2 style="margin: 0 0 32px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; text-transform: uppercase">Your data stays with you.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
@@ -242,7 +265,7 @@ a.cell:hover{background:#E9E3FF}
 </div>
 
 <div class="rv" style="display: flex; flex-wrap: wrap; border-top: 1px solid #282828">
-<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[06] Who we are</div></div>
+<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[07] Who we are</div></div>
 <div class="bod" style="flex: 1 1 520px; padding: 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 36px">
 <div style="flex: 1 1 280px">
 <h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; text-transform: uppercase">An independent practice. One point of contact.</h2>
@@ -255,7 +278,7 @@ a.cell:hover{background:#E9E3FF}
 </div>
 
 <div class="rv" style="display: flex; flex-wrap: wrap; border-top: 1px solid #282828">
-<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[07] Questions</div></div>
+<div class="lab" style="flex: 0 0 240px; padding: 28px 24px; border-right: 1px solid #282828; box-sizing: border-box"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #5A3EC8; font-weight: 500">[08] Questions</div></div>
 <div class="bod" style="flex: 1 1 520px; padding: 32px; box-sizing: border-box">
 <div style="border-top: 1px solid #B3B3AF">
 <div class="row" style="padding: 18px 12px; border-bottom: 1px solid #B3B3AF"><div style="font-weight: 700; font-size: 18px; margin-bottom: 4px">Do you need access to our systems?</div><div style="font-size: 15px; color: #4A4A47; max-width: 720px">Not for the diagnosis. We work from a sample export. If a later build needs access, it is scoped and agreed in writing first.</div></div>
@@ -271,7 +294,7 @@ a.cell:hover{background:#E9E3FF}
 <div id="book" class="bk" style="position: relative; border-top: 1px solid #282828; padding: 104px 32px; text-align: center; box-sizing: border-box; background-color: #F5F5ED; background-image: radial-gradient(#B3B3AF 1px, transparent 1px); background-size: 24px 24px; overflow: hidden">
 <div class="orb" style="position: absolute; bottom: -200px; left: 50%; margin-left: -380px; width: 760px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(187,166,255,0.7), rgba(187,166,255,0) 68%); filter: blur(30px)"></div>
 <div style="position: relative">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A4A47; margin-bottom: 24px">[08] Contact</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A4A47; margin-bottom: 24px">[09] Contact</div>
 <h2 style="margin: 0 auto 38px; max-width: 900px; font-size: clamp(40px, 7vw, 96px); line-height: 0.96; letter-spacing: -0.04em; font-weight: 700; text-transform: uppercase">Tell us where it gets <span class="mk">stuck.</span></h2>
 <a class="btnp" href="mailto:amer@lateral-consultants.com?subject=Intro%20call" style="display: inline-block; background-color: #BBA6FF; color: #282828; border: 1px solid #282828; text-decoration: none; padding: 19px 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500">Book a call <span>&rarr;</span></a>
 <div style="margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3A3A37; line-height: 1.8"><a href="mailto:amer@lateral-consultants.com" style="color: #282828; text-decoration: underline; text-underline-offset: 4px">amer@lateral-consultants.com</a></div>
@@ -282,5 +305,28 @@ a.cell:hover{background:#E9E3FF}
 
 </div>
 </div>
+<script>
+(function(){
+  var n=document.getElementById('estDeals'),r=document.getElementById('estRange');
+  if(!n||!r)return;
+  var LOW=1,HIGH=2,DAY=8; /* hours saved per deal, hours per working day */
+  function fmt(x){return x>=10?String(Math.round(x)):String(Math.round(x*10)/10)}
+  function upd(src){
+    var d=parseInt(src.value,10);
+    if(isNaN(d)||d<1)d=1; if(d>500)d=500;
+    if(src===n){r.value=Math.min(d,200)}else{n.value=d}
+    var lo=d*LOW,hi=d*HIGH;
+    document.getElementById('estLow').textContent=fmt(lo);
+    document.getElementById('estHigh').textContent=fmt(hi);
+    var dl=Math.round(lo/DAY),dh=Math.round(hi/DAY);
+    var t; if(dh<1){t='under one working day'}else if(dl<1){t='up to '+dh+(dh===1?' working day':' working days')}else if(dl===dh){t='about '+dl+(dl===1?' working day':' working days')}else{t='about '+dl+' to '+dh+' working days'}
+    document.getElementById('estDays').textContent=t;
+  }
+  n.addEventListener('input',function(){upd(n)});
+  n.addEventListener('blur',function(){if(!n.value||parseInt(n.value,10)<1){n.value=1;upd(n)}});
+  r.addEventListener('input',function(){upd(r)});
+  upd(n);
+})();
+</script>
 </body>
 </html>
