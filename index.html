@@ -189,12 +189,12 @@ a.cell:hover{background:#E9E3FF}
 </div>
 <div style="flex: 1 1 300px; padding: 24px; box-sizing: border-box; background: #282828; color: #F5F5ED" aria-live="polite">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #BBA6FF; margin-bottom: 10px">Rough estimate</div>
-<div style="font-size: clamp(36px, 5vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -0.035em"><span id="estLow">20</span> to <span id="estHigh">40</span> hours</div>
-<div style="font-size: 17px; margin-top: 10px">of manual work a month that could be automated. That is <span id="estDays">about 3 to 5 working days</span>.</div>
-<div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #555552"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #BBA6FF; margin-bottom: 6px">Staff time cost</div><div style="font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">AED <span id="estCostLow">3,000</span> to <span id="estCostHigh">6,000</span> a month</div></div>
+<div style="font-size: clamp(36px, 5vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -0.035em">About <span id="estHours">120</span> hours</div>
+<div style="font-size: 17px; margin-top: 10px">of manual work a month that could be automated. That is <span id="estDays">about 15 working days</span>.</div>
+<div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #555552"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #BBA6FF; margin-bottom: 6px">Staff time cost</div><div style="font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">About AED <span id="estCost">18,000</span> a month</div></div>
 </div>
 </div>
-<p style="margin: 18px 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #4A4A47; max-width: 720px">An estimate, not a promise. It assumes 1 to 2 hours of manual work per deal across the contract, the invoice, checking payment and handing the client to delivery, and that this drops to about 15 minutes once automated. Cost assumes AED 150 per staff hour. Your real figure comes out of the diagnosis.</p>
+<p style="margin: 18px 0 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #4A4A47; max-width: 720px">An estimate, not a promise. It assumes automation saves about 6 hours of hands-on work per deal across the contract, the invoice, checking payment and handing the client to delivery. Cost assumes AED 150 per staff hour. Your real figure comes out of the diagnosis.</p>
 <a class="btnp" href="#book" style="display: inline-block; background-color: #BBA6FF; color: #282828; border: 1px solid #282828; text-decoration: none; padding: 16px 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500">Book a call <span>&rarr;</span></a>
 </div>
 </div>
@@ -310,20 +310,15 @@ a.cell:hover{background:#E9E3FF}
 (function(){
   var n=document.getElementById('estDeals'),r=document.getElementById('estRange');
   if(!n||!r)return;
-  var LOW=1,HIGH=2,DAY=8,RATE=150; /* hours saved per deal, hours per working day, AED per staff hour */
-  function fmt(x){return x>=10?String(Math.round(x)):String(Math.round(x*10)/10)}
+  var PER=6,DAY=8,RATE=150; /* hours saved per deal, hours per working day, AED per staff hour */
   function upd(src){
     var d=parseInt(src.value,10);
     if(isNaN(d)||d<1)d=1; if(d>500)d=500;
     if(src===n){r.value=Math.min(d,200)}else{n.value=d}
-    var lo=d*LOW,hi=d*HIGH;
-    document.getElementById('estLow').textContent=fmt(lo);
-    document.getElementById('estHigh').textContent=fmt(hi);
-    var dl=Math.round(lo/DAY),dh=Math.round(hi/DAY);
-    var t; if(dh<1){t='under one working day'}else if(dl<1){t='up to '+dh+(dh===1?' working day':' working days')}else if(dl===dh){t='about '+dl+(dl===1?' working day':' working days')}else{t='about '+dl+' to '+dh+' working days'}
-    document.getElementById('estDays').textContent=t;
-    document.getElementById('estCostLow').textContent=Math.round(lo*RATE).toLocaleString('en-US');
-    document.getElementById('estCostHigh').textContent=Math.round(hi*RATE).toLocaleString('en-US');
+    var h=d*PER,dy=Math.round(h/DAY);
+    document.getElementById('estHours').textContent=h.toLocaleString('en-US');
+    document.getElementById('estDays').textContent=dy<1?'under one working day':'about '+dy.toLocaleString('en-US')+(dy===1?' working day':' working days');
+    document.getElementById('estCost').textContent=Math.round(h*RATE).toLocaleString('en-US');
   }
   n.addEventListener('input',function(){upd(n)});
   n.addEventListener('blur',function(){if(!n.value||parseInt(n.value,10)<1){n.value=1;upd(n)}});
