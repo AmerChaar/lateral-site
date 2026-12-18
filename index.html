@@ -331,12 +331,15 @@ a.cell:hover{background:#E9E3FF}
 <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
 <script>
 (function(){
-  var btn=document.getElementById('bookbtn');
   window.addEventListener('load',function(){
     if(!window.calendar||!calendar.schedulingButton)return;
-    var holder=document.createElement('span');holder.style.display='none';btn.parentNode.insertBefore(holder,btn.nextSibling);
-    calendar.schedulingButton.load({url:'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Q3TkoXVS06pdwOBArF34MELHgZTqzLF06ZfV9e0u3joelTLhZdDEWpSBRoM3BXvei9qi0-jw7?gv=true',color:'#bba6ff',label:'Book a call',target:holder});
-    btn.addEventListener('click',function(e){var g=holder.parentNode.querySelector('button');if(g){e.preventDefault();g.click();}});
+    var holder=document.createElement('div');
+    holder.setAttribute('aria-hidden','true');
+    holder.style.cssText='position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden';
+    var t=document.createElement('span');holder.appendChild(t);document.body.appendChild(holder);
+    calendar.schedulingButton.load({url:'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Q3TkoXVS06pdwOBArF34MELHgZTqzLF06ZfV9e0u3joelTLhZdDEWpSBRoM3BXvei9qi0-jw7?gv=true',color:'#bba6ff',label:'Book a call',target:t});
+    var links=document.querySelectorAll('a[href="#book"], #bookbtn');
+    for(var i=0;i<links.length;i++){links[i].addEventListener('click',function(e){var g=holder.querySelector('button');if(g){e.preventDefault();g.click();}});}
   });
 })();
 </script>
