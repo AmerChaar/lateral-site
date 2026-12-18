@@ -297,8 +297,8 @@ a.cell:hover{background:#E9E3FF}
 <div style="position: relative">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A4A47; margin-bottom: 24px">[09] Contact</div>
 <h2 style="margin: 0 auto 38px; max-width: 900px; font-size: clamp(40px, 7vw, 96px); line-height: 0.96; letter-spacing: -0.04em; font-weight: 700; text-transform: uppercase">Tell us where it gets <span class="mk">stuck.</span></h2>
-<a class="btnp" href="mailto:amer@lateral-consultants.com?subject=Intro%20call" style="display: inline-block; background-color: #BBA6FF; color: #282828; border: 1px solid #282828; text-decoration: none; padding: 19px 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500">Book a call <span>&rarr;</span></a>
-<div style="margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3A3A37; line-height: 1.8"><a href="mailto:amer@lateral-consultants.com" style="color: #282828; text-decoration: underline; text-underline-offset: 4px">amer@lateral-consultants.com</a></div>
+<a class="btnp" id="bookbtn" href="https://calendar.app.google/LYDJRHC36d5yCcFt8" target="_blank" rel="noopener" style="display: inline-block; background-color: #BBA6FF; color: #282828; border: 1px solid #282828; text-decoration: none; padding: 19px 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500">Book a call <span>&rarr;</span></a>
+<div style="margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3A3A37; line-height: 1.8">Or email <a href="mailto:amer@lateral-consultants.com" style="color: #282828; text-decoration: underline; text-underline-offset: 4px">amer@lateral-consultants.com</a></div>
 </div>
 </div>
 
@@ -326,5 +326,20 @@ a.cell:hover{background:#E9E3FF}
   upd(n);
 })();
 </script>
+<!-- Google Calendar Appointment Scheduling begin -->
+<link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+<script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+<script>
+(function(){
+  var btn=document.getElementById('bookbtn');
+  window.addEventListener('load',function(){
+    if(!window.calendar||!calendar.schedulingButton)return;
+    var holder=document.createElement('span');holder.style.display='none';btn.parentNode.insertBefore(holder,btn.nextSibling);
+    calendar.schedulingButton.load({url:'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Q3TkoXVS06pdwOBArF34MELHgZTqzLF06ZfV9e0u3joelTLhZdDEWpSBRoM3BXvei9qi0-jw7?gv=true',color:'#bba6ff',label:'Book a call',target:holder});
+    btn.addEventListener('click',function(e){var g=holder.parentNode.querySelector('button');if(g){e.preventDefault();g.click();}});
+  });
+})();
+</script>
+<!-- end Google Calendar Appointment Scheduling -->
 </body>
 </html>
