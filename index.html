@@ -328,6 +328,11 @@ a.cell:hover{background:#E9E3FF}
 </script>
 <!-- Google Calendar Appointment Scheduling begin -->
 <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+<style>
+:root{--gm3-sys-color-surface:#FFFFFF;--gm3-sys-color-on-primary:#282828}
+iframe[src*="calendar.google.com/calendar/appointments"]{background-color:#FFFFFF !important}
+@media (max-width: 720px){div:has(> iframe[src*="calendar.google.com/calendar/appointments"]){padding:72px 8px 8px !important}}
+</style>
 <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
 <script>
 (function(){
