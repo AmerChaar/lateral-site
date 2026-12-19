@@ -6,7 +6,7 @@
   document.body.appendChild(box);
 })();
 (function(){
-  var GA_ID='G-XXXXXXXXXX'; /* Google Analytics measurement ID */
+  var GA_ID='G-2Z5X1JBYFC'; /* Google Analytics measurement ID */
   var KEY='lc_consent',box=document.getElementById('cc'),loaded=false,on=false;
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){dataLayer.push(arguments);};
