@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal-to-invoice demo | Lateral Consultants</title>
+<meta name="description" content="Click through a live example: a won deal in the CRM becomes a contract, a signed agreement, an invoice, a confirmed payment and a ready project, with two clicks from your team.">
+<meta name="theme-color" content="#F5F5ED">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://lateral-consultants.com/demo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#F5F5ED,#1c1c1a);--ink:light-dark(#282828,#F2F2EA);--soft:light-dark(#4A4A47,#B9B9B2);--line:light-dark(#282828,#6a6a66);--card:light-dark(#ffffff,#262624);--tint:light-dark(#E9E3FF,#2f2945);--lil:#BBA6FF;--pur:light-dark(#5A3EC8,#CDBDFF);--ok:light-dark(#1f7a4a,#7fd6a4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.scroll{overflow-x:auto}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-transform:uppercase;font-size:15px;text-decoration:none}
+.tag{margin-left:auto;font-size:12px;color:var(--soft)}
+.hero{padding:40px 0 26px}
+h1{margin:0;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-0.03em;font-weight:700;max-width:900px}
+.lede{margin:16px 0 0;max-width:680px;font-size:17px;color:var(--soft)}
+.stage{border:1px solid var(--line);background:var(--card);display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+button{font:500 13px 'JetBrains Mono',monospace;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default;background:var(--card)}
+.go{background:var(--lil);color:#282828;font-weight:600}
+.go:hover{background:#a993ff}
+.clock{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.clock div{font-size:12px;color:var(--soft)}
+.clock b{display:block;font:700 20px 'Hanken Grotesk',sans-serif;color:var(--ink)}
+ol.steps{list-style:none;margin:0;padding:8px 0;border-right:1px solid var(--line)}
+.steps li{position:relative}
+.steps button{width:100%;text-align:left;border:0;background:none;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 16px;min-height:58px;font-family:'Hanken Grotesk',sans-serif;font-size:15px}
+.steps button:hover{background:var(--tint)}
+.dot{width:26px;height:26px;border:1.5px solid var(--line);display:grid;place-items:center;font:500 11px 'JetBrains Mono',monospace;background:var(--card);position:relative;z-index:1;margin-top:2px}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:28px;top:40px;bottom:-12px;width:2px;background:var(--line);opacity:.25}
+.steps li.done::after{background:var(--pur);opacity:1}
+.steps li.done .dot{background:var(--pur);border-color:var(--pur);color:var(--bg)}
+.steps li.now .dot{background:var(--lil);color:#282828;box-shadow:3px 3px 0 var(--line)}
+.steps li.now button{background:var(--tint)}
+.st{font-weight:600;line-height:1.25}
+.sm{display:block;font-size:12px;color:var(--soft);margin-top:3px}
+.who{font:500 11px 'JetBrains Mono',monospace;padding:2px 6px;border:1px solid currentColor}
+.who.auto{color:var(--pur)}.who.client{color:var(--soft)}.who.team{color:var(--ok)}
+.view{padding:22px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.win{border:1px solid var(--line);background:var(--card);box-shadow:6px 6px 0 var(--lil);flex:1}
+.wt{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);font:500 12px 'JetBrains Mono',monospace}
+.wt i{width:9px;height:9px;border:1.5px solid var(--line);border-radius:50%}
+.wt span{margin-left:6px}
+.wb{padding:20px;min-height:340px}
+.cap{font-size:15px;line-height:1.5}
+.cap b{font-weight:700}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kv div{border:1px solid color-mix(in srgb,var(--line) 30%,transparent);padding:8px 10px}
+.kv small{display:block;font-size:12px;color:var(--soft)}
+.kv strong{font-weight:600}
+.fill{background:var(--tint);box-shadow:inset 0 -2px 0 var(--lil);padding:0 3px}
+.pill{display:inline-block;font:500 12px 'JetBrains Mono',monospace;padding:3px 8px;border:1px solid var(--line)}
+.pill.won{background:var(--lil);color:#282828}
+.pill.ok{border-color:var(--ok);color:var(--ok)}
+.pipe{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pipe span{font:500 12px 'JetBrains Mono',monospace;padding:6px 10px;border:1px solid color-mix(in srgb,var(--line) 35%,transparent);color:var(--soft)}
+.pipe span.on{background:var(--lil);color:#282828;border-color:var(--line)}
+.doc{border:1px solid color-mix(in srgb,var(--line) 30%,transparent);padding:16px 18px;font-size:14px;line-height:1.7}
+.doc h3{margin:0 0 8px;font-size:16px}
+.sig{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.sig div{flex:1 1 180px;border-top:1px solid var(--line);padding-top:6px;font-size:12px;color:var(--soft)}
+.sig em{display:block;font:italic 600 22px 'Hanken Grotesk',serif;color:var(--pur)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 20%,transparent);text-align:left}
+th{font:500 12px 'JetBrains Mono',monospace;color:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-bottom:0}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.mail{border:1px solid color-mix(in srgb,var(--line) 30%,transparent);padding:14px 16px;font-size:14px}
+.mail p{margin:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ev{border-left:4px solid var(--lil);padding:8px 12px;background:var(--tint);font-size:14px}
+.tasks{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.tasks li{padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 20%,transparent)}
+.tasks li::before{content:"\25A1  ";color:var(--pur)}
+.press{font:600 14px 'JetBrains Mono',monospace;min-height:48px;padding:0 22px;background:var(--lil);color:#282828;border:1px solid #282828;box-shadow:4px 4px 0 #282828;margin-top:14px}
+.press:hover{background:#a993ff}
+.fade{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+section.band{padding:54px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 6px;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-0.02em}
+.sub{margin:0 0 26px;color:var(--soft);max-width:680px}
+.cmp{display:grid;gap:22px}
+.row h4{margin:0 0 8px;font-size:16px}
+.track{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin:6px 0}
+.track span{font-size:13px;color:var(--soft)}
+.fillbar{height:30px;border:1px solid var(--line);display:flex;align-items:center;padding:0 10px;font:500 12px 'JetBrains Mono',monospace;white-space:nowrap}
+.fillbar.m{background:var(--card)}
+.fillbar.a{background:var(--lil);color:#282828;min-width:fit-content}
+.manual{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:m}
+.manual li{border:1px solid var(--line);background:var(--card);padding:14px 16px;font-size:15px}
+.manual li b{display:block;margin-bottom:4px}
+.cta{background:#282828;color:#F5F5ED;padding:56px 0}
+.cta h2{color:#F5F5ED}
+.cta p{color:#CFCFC7;max-width:640px}
+.cta a.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--lil);color:#282828;text-decoration:none;font:600 13px 'JetBrains Mono',monospace;border:1px solid #F5F5ED;margin-top:10px}
+footer{padding:22px 0;font-size:13px;color:var(--soft)}
+.ccset{background:none;border:0;padding:0;min-height:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:820px){
+.stage{grid-template-columns:minmax(0,1fr)}
+ol.steps{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:0}
+.steps li{flex:0 0 auto}
+.steps li::after{display:none}
+.steps button{grid-template-columns:28px auto;min-height:52px;padding:10px 12px;font-size:14px}
+.steps .sm{display:none}
+.clock{margin-left:0;width:100%}
+.view{padding:14px}
+.wb{padding:16px;min-height:0}
+.track{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6 V50 H38" fill="none" stroke="currentColor" stroke-width="7"/><rect x="42" y="43" width="14" height="14" fill="#BBA6FF"/></svg>Lateral Consultants</a>
+<span class="tag mono">Illustrative demo</span>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<h1>One click on a won deal. The contract, invoice and onboarding follow on their own.</h1>
+<p class="lede">Press the button and watch a made-up deal move from the CRM to a signed contract, a sent invoice, a confirmed payment and a ready project. Your team clicks twice. Nobody types the same details again.</p>
+</div>
+
+<div class="wrap">
+<div class="stage" id="stage">
+<div class="bar">
+<button class="go" id="play">Mark deal as won &rarr;</button>
+<button id="back" aria-label="Previous step">&larr; Back</button>
+<button id="next" aria-label="Next step">Next &rarr;</button>
+<button id="reset">Replay</button>
+<div class="clock" aria-live="polite">
+<div>Elapsed in this example<b id="elapsed">0h 00m</b></div>
+<div>Clicks by your team<b id="clicks">0</b></div>
+<div>Details retyped<b>0</b></div>
+</div>
+</div>
+<ol class="steps" id="steps"></ol>
+<div class="view">
+<div class="win"><div class="wt"><i></i><i></i><i></i><span id="wtitle">CRM · Deals</span></div><div class="wb" id="screen"></div></div>
+<p class="cap" id="cap"></p>
+</div>
+</div>
+<p class="note">Made-up companies and figures. A real build uses the CRM, e-signature, invoicing and project tools you already have.</p>
+</div>
+
+<section class="band"><div class="wrap">
+<h2>The same handover, done by hand</h2>
+<p class="sub">Each step below needs someone to notice, copy details across and chase the next person. That is where the days and the errors come from.</p>
+<ul class="manual">
+<li><b>Sales tells Finance</b>An email or a chat message that the deal closed, sometimes days later.</li>
+<li><b>Someone builds the contract</b>Client name, scope, fee and terms copied from the CRM into a template.</li>
+<li><b>Signature gets chased</b>Reminders sent by hand, and the signed copy saved somewhere.</li>
+<li><b>Finance retypes the invoice</b>The same details entered again in the invoicing tool, with room for typos.</li>
+<li><b>Payment is checked by email</b>Sales asks Finance if the money came in. Finance checks the bank.</li>
+<li><b>Ops asks for the details</b>Onboarding waits while the team collects what the client bought and when to start.</li>
+</ul>
+<div class="cmp" style="margin-top:34px">
+<div class="row"><h4>Time from won deal to ready project</h4>
+<div class="track"><span>By hand</span><div class="fillbar m" style="width:100%">3 to 5 business days</div></div>
+<div class="track"><span>Automated</span><div class="fillbar a" style="width:6%">About 2 hours</div></div>
+</div>
+<div class="row"><h4>Hands-on work per deal</h4>
+<div class="track"><span>By hand</span><div class="fillbar m" style="width:100%">About 6 hours of typing and chasing</div></div>
+<div class="track"><span>Automated</span><div class="fillbar a" style="width:4%">2 clicks</div></div>
+</div>
+</div>
+<p class="note">Typical figures from building this flow in a previous role. Most of the 2 hours is the client signing and paying.</p>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Want to see this on your own tools?</h2>
+<p>In a 20-minute call we look at how a won deal moves through your team today, and where it gets stuck.</p>
+<a class="btn" id="demobook" href="https://calendar.app.google/LYDJRHC36d5yCcFt8" target="_blank" rel="noopener">Book a call &rarr;</a>
+</div></section>
+</main>
+<footer><div class="wrap">Sandpiper Interiors and Kestrel Dental Clinics are made-up companies used for this demo. &copy; Lateral Consultants · <a href="privacy.html">Privacy</a> · <button type="button" class="ccset" id="ccSettings">Cookie settings</button></div></footer>
+
+<script>
+{
+const D={seller:'Sandpiper Interiors',client:'Kestrel Dental Clinics',contact:'Sara Malik',email:'sara@kestrel-dental.example',value:'AED 84,000',scope:'Fit-out of 2 clinic floors',terms:'50% on signing, 50% on handover'};
+const S=[
+{tool:'CRM · Deals',t:'Monday 10:00',m:0,title:'Deal marked as won',who:['team','Sales, 1 click'],
+cap:'<b>Sales moves the deal to Won.</b> That one click starts everything below. The deal already holds the client, scope, fee and terms.',
+body:won=>`<div class="pipe">${['Lead','Proposal','Negotiation','Won'].map(s=>`<span class="${(won?s==='Won':s==='Negotiation')?'on':''}">${s}</span>`).join('')}</div>
+<h3 style="margin:16px 0 0;font-size:20px">${D.client}</h3>
+<div class="kv"><div><small>Deal value</small><strong>${D.value}</strong></div><div><small>Scope</small><strong>${D.scope}</strong></div><div><small>Contact</small><strong>${D.contact}</strong></div><div><small>Payment terms</small><strong>${D.terms}</strong></div></div>
+${won?'<span class="pill won">Won, automation started</span>':'<button class="press" id="inwin">Mark as won</button>'}`},
+{tool:'Contract',t:'Monday 10:01',m:1,title:'Contract created from the deal',who:['auto','Automatic'],
+cap:'<b>The contract fills itself from the CRM.</b> The highlighted parts came straight from the deal, so nothing is copied by hand. It goes to the client for signature.',
+body:()=>`<div class="doc"><h3>Services agreement</h3>
+This agreement is between <span class="fill">${D.seller}</span> and <span class="fill">${D.client}</span>.<br>
+Scope: <span class="fill">${D.scope}</span>.<br>
+Fee: <span class="fill">${D.value}</span> plus VAT. Payment: <span class="fill">${D.terms}</span>.<br>
+Client contact: <span class="fill">${D.contact}</span>.</div>
+<p class="note">Sent for signature to ${D.email} at 10:01.</p>`},
+{tool:'E-signature',t:'Monday 10:38',m:38,title:'Client signs',who:['client','Client'],
+cap:'<b>The client signs online.</b> The signed copy is saved to the deal, and signing is the trigger for the next step. How long this takes is up to the client.',
+body:()=>`<div class="doc"><h3>Services agreement</h3>${D.seller} and ${D.client}. ${D.scope}. ${D.value} plus VAT.
+<div class="sig"><div><em>Sara Malik</em>Signed by ${D.contact}, 10:38</div><div><em style="color:var(--soft)">Sandpiper</em>Countersigned automatically</div></div></div>
+<p class="note"><span class="pill ok">Completed</span> Signed copy attached to the deal.</p>`},
+{tool:'Invoicing',t:'Monday 10:38',m:38,title:'Invoice created and sent',who:['auto','Automatic'],
+cap:'<b>The invoice goes out the moment the contract is signed.</b> Amount and terms come from the same deal, with VAT added.',
+body:()=>`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>Invoice INV-0142</strong><span class="pill">Sent 10:38</span></div>
+<p class="note" style="margin-top:4px">To ${D.client}, accounts team</p>
+<div class="scroll"><table><thead><tr><th>Item</th><th class="n">AED</th></tr></thead><tbody>
+<tr><td>Fit-out, first payment (50% on signing)</td><td class="n">42,000</td></tr>
+<tr><td>VAT 5%</td><td class="n">2,100</td></tr>
+<tr class="tot"><td>Total due</td><td class="n">44,100</td></tr></tbody></table></div>`},
+{tool:'Finance',t:'Monday 11:52',m:112,title:'Payment marked as received',who:['team','Finance, 1 click'],
+cap:'<b>Finance confirms the money arrived.</b> One click updates the invoice and the CRM deal, so Sales never has to ask.',
+body:()=>`<div class="scroll"><table><thead><tr><th>Invoice</th><th>Client</th><th class="n">AED</th><th>Status</th></tr></thead><tbody>
+<tr><td>INV-0142</td><td>${D.client}</td><td class="n">44,100</td><td><span class="pill ok">Received</span></td></tr>
+<tr><td style="color:var(--soft)">INV-0141</td><td style="color:var(--soft)">Example client</td><td class="n" style="color:var(--soft)">18,900</td><td style="color:var(--soft)">Received</td></tr></tbody></table></div>
+<p class="note">CRM deal updated: first payment received, 11:52.</p>`},
+{tool:'Onboarding',t:'Monday 11:52',m:112,title:'Welcome form sent and kickoff booked',who:['auto','Automatic'],
+cap:'<b>The client gets a welcome and a kickoff slot right away.</b> The form asks only for what the CRM does not already know.',
+body:()=>`<div class="two"><div class="mail"><strong>Welcome to ${D.seller}</strong><p>Hi Sara, thanks for signing. Please fill in this short form so the team can start.</p><p class="note" style="margin:0">Asks for: site access hours, building contact, delivery rules</p></div>
+<div><div class="ev"><strong>Kickoff meeting</strong><br>Wednesday 10:00, 45 minutes<br>${D.contact} and the project team</div><p class="note">Booked on the team's shared calendar.</p></div></div>`},
+{tool:'Project tool',t:'Monday 11:53',m:113,title:'Project set up with the deal data',who:['auto','Automatic'],
+cap:'<b>The project team starts with everything in one place.</b> The deal, contract, invoice status and kickoff date move over from the CRM. Nobody asks Sales for details.',
+body:()=>`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong style="font-size:18px">${D.client} · Fit-out</strong><span class="pill ok">Ready to start</span></div>
+<div class="kv"><div><small>Scope</small><strong>${D.scope}</strong></div><div><small>Contract</small><strong>Signed, attached</strong></div><div><small>First payment</small><strong>Received</strong></div><div><small>Kickoff</small><strong>Wednesday 10:00</strong></div></div>
+<ul class="tasks"><li>Collect welcome form answers</li><li>Confirm site access with building contact</li><li>Prepare kickoff agenda</li></ul>`}
+];
+const $=i=>document.getElementById(i);
+const tr=(n,p)=>{try{window.lcTrack&&window.lcTrack(n,p)}catch(e){}};let seen=0;
+let cur=0,won=false,timer=null;
+$('steps').innerHTML=S.map((s,i)=>`<li id="s${i}"><button data-i="${i}"><span class="dot">${i+1}</span><span><span class="st">${s.title}</span><span class="sm">${s.t} · <span class="who ${s.who[0]}">${s.who[1]}</span></span></span></button></li>`).join('');
+function draw(){
+S.forEach((s,i)=>{const li=$('s'+i);li.className=won&&i<cur?'done':(i===cur?'now':'')});
+const s=S[cur];
+$('wtitle').textContent=s.tool;
+$('screen').innerHTML='<div class="fade">'+s.body(won)+'</div>';
+$('cap').innerHTML=s.cap;
+const m=won?s.m:0;$('elapsed').textContent=Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';
+$('clicks').textContent=!won?0:(cur>=4?2:1);
+$('back').disabled=cur===0;$('next').disabled=cur===S.length-1;
+$('play').textContent=timer?'Pause':(won?(cur===S.length-1?'Play again':'Resume'):'Mark deal as won \u2192');
+const b=$('inwin');if(b)b.onclick=start;
+const a=$('s'+cur).querySelector('button');if(matchMedia('(max-width:820px)').matches)a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+window.claude?.hot?.snapshot?.(()=>({cur,won}));
+if(won&&cur===S.length-1&&!seen){seen=1;tr('demo_complete')}
+}
+function stop(){clearInterval(timer);timer=null}
+function tick(){if(cur<S.length-1){cur++;draw()}if(cur===S.length-1){stop();draw()}}
+function start(){if(!won)tr('demo_start');if(cur===S.length-1&&won){cur=0}won=true;draw();stop();timer=setInterval(tick,3200);draw()}
+$('play').onclick=()=>{if(timer){stop();draw()}else start()};
+$('next').onclick=()=>{stop();if(!won)won=true;else if(cur<S.length-1)cur++;draw()};
+$('back').onclick=()=>{stop();if(cur>0)cur--;draw()};
+$('reset').onclick=()=>{stop();cur=0;won=false;draw()};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();cur=+b.dataset.i;if(cur>0)won=true;draw()};
+$('demobook').addEventListener('click',()=>tr('book_call_click',{button_location:'demo'}));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+const boot=d=>{if(d&&typeof d.cur==='number'){cur=Math.min(Math.max(d.cur,0),S.length-1);won=!!d.won}draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+<script src="assets/consent.js"></script>
+</body>
+</html>
