@@ -43,6 +43,8 @@
   }
   var books=document.querySelectorAll('a[href="#book"], #bookbtn');
   for(var i=0;i<books.length;i++){books[i].addEventListener('click',function(){track('book_call_click',{button_location:where(this)})});}
+  var demos=document.querySelectorAll('a.demolink');
+  for(var j=0;j<demos.length;j++){demos[j].addEventListener('click',function(){var s=this.closest('[id]');track('demo_link_click',{link_location:s&&s.id?s.id:'hero'})});}
   var mail=document.querySelector('a[href^="mailto:"]');
   if(mail)mail.addEventListener('click',function(){track('email_click',{link_location:'contact'})});
   var n=document.getElementById('estDeals'),r=document.getElementById('estRange'),tm=null,sent=0,first=false;
